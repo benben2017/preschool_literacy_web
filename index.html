@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍬 学龄前识字</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 首页 -->
+        <div id="page-home" class="page active">
+            <div class="header">
+                <div class="stars-display">
+                    <span class="star">⭐</span>
+                    <span class="star-count" id="total-stars">0</span>
+                </div>
+                <div class="progress-display">
+                    <span id="learned-count">0</span>/10 字已学
+                </div>
+            </div>
+            
+            <h1 class="title">🍬 学龄前识字</h1>
+            <p class="subtitle">快乐学习，轻松认字</p>
+            
+            <div class="menu">
+                <div class="menu-item" onclick="goToPage('learn')">
+                    <span class="menu-icon">📚</span>
+                    <span class="menu-text">开始学习</span>
+                </div>
+                <div class="menu-item" onclick="goToPage('game')">
+                    <span class="menu-icon">🎮</span>
+                    <span class="menu-text">玩游戏</span>
+                </div>
+                <div class="menu-item" onclick="goToPage('parents')">
+                    <span class="menu-icon">👨‍👩‍👧</span>
+                    <span class="menu-text">家长中心</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 学习页面 -->
+        <div id="page-learn" class="page">
+            <div class="learn-card">
+                <div class="char-image" onclick="playPronunciation()">
+                    <img id="char-img" src="" alt="汉字图片">
+                    <span class="play-hint">🔊 点击听发音</span>
+                </div>
+                
+                <div class="char-display" id="char-display"></div>
+                <div class="pinyin" id="pinyin-display"></div>
+                <div class="desc" id="desc-display"></div>
+                
+                <div class="progress">
+                    <span id="learn-progress">1 / 10</span>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button class="btn-primary" id="next-btn" onclick="nextChar()">下一个</button>
+            </div>
+        </div>
+
+        <!-- 游戏页面 -->
+        <div id="page-game" class="page">
+            <div class="game-card">
+                <div class="question">
+                    <span>找一找：哪个是 "<span id="target-char"></span>"？</span>
+                </div>
+                
+                <div class="char-image-large">
+                    <img id="game-char-img" src="" alt="汉字图片">
+                </div>
+                
+                <div class="options" id="options-container"></div>
+                
+                <div class="feedback" id="feedback" style="display: none;">
+                    <span id="feedback-text"></span>
+                </div>
+            </div>
+            
+            <div class="progress">
+                <span id="game-progress">第 1 / 5 轮</span>
+            </div>
+        </div>
+
+        <!-- 奖励页面 -->
+        <div id="page-reward" class="page">
+            <div class="reward-card">
+                <div class="celebration">🎉</div>
+                <h2 class="title">太棒了！</h2>
+                <p class="subtitle" id="reward-subtitle">你完成了学习！</p>
+                
+                <div class="stars-reward" id="stars-reward"></div>
+                
+                <p class="reward-text">
+                    获得 <span class="highlight" id="reward-stars">0</span> 颗星星！
+                </p>
+            </div>
+            
+            <div class="actions">
+                <button class="btn-primary" onclick="goToPage('home')">返回首页</button>
+                <button class="btn-secondary" id="continue-btn" onclick="continueAction()">继续学习</button>
+            </div>
+        </div>
+
+        <!-- 家长中心 -->
+        <div id="page-parents" class="page">
+            <h2 class="title">👨‍👩‍👧 家长中心</h2>
+            
+            <div class="card">
+                <h3 class="card-title">📊 学习概览</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-stars">0</div>
+                        <div class="stat-label">总星星</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-learned">0</div>
+                        <div class="stat-label">已学汉字</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">10</div>
+                        <div class="stat-label">总汉字</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">📚 已学汉字</h3>
+                <div class="chars-grid" id="learned-chars-grid"></div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">📖 未学汉字</h3>
+                <div class="chars-grid" id="unlearned-chars-grid"></div>
+            </div>
+
+            <div class="card">
+                <div class="menu-item" onclick="resetProgress()">
+                    <span class="menu-icon">🔄</span>
+                    <span class="menu-text">重置学习进度</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="menu-item" onclick="goToPage('home')">
+                    <span class="menu-icon">🏠</span>
+                    <span class="menu-text">返回首页</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
